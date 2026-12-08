@@ -1,0 +1,30 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,url}
+\title{Stability-Aware Quantized Low-Rank Adaptation: An Experimental Protocol}
+\author{\IEEEauthorblockN{Akash Barua and Samrat Barua}\IEEEauthorblockA{Akash: AUST, Dhaka, Bangladesh\\Samrat: Washington University of Virginia, USA\\Correspondence: samratsamofficial@gmail.com}}
+\begin{document}\maketitle
+\begin{abstract}
+This protocol proposes a stability-adjusted gradient-sensitivity heuristic for selecting adapter ranks in quantized language models. Matched-budget comparisons with QLoRA baselines are planned. No GPU training results have yet been measured, and no superiority claim is made.
+\end{abstract}
+\begin{IEEEkeywords}QLoRA, calibration stability, rank allocation, reproducibility\end{IEEEkeywords}
+\section{Introduction}
+LoRA learns low-rank updates to frozen weights \cite{lora}; QLoRA uses four-bit quantization \cite{qlora}. Adaptive rank allocation has been studied \cite{adalora}. Our research question is whether importance variability across small calibration subsets can guide rank allocation more robustly.
+\section{Related Work}
+AdaLoRA, LoftQ and QA-LoRA present relevant methods \cite{adalora,loftq,qalora}. Comprehensive verification against recent adaptive-rank and statistical allocation approaches is still required before any novelty claim.
+\section{Proposed Method}
+Given quantized weight $W_l$, the adapted module is $D(Q_4(W_l))+(\alpha_l/r_l)B_lA_l$. Let $g_{lk}$ be a normalized gradient-sensitivity estimate from calibration subset $k$. We propose $s_l=\max(0,\bar g_l-\beta\operatorname{sd}_k(g_{lk}))$. This is a heuristic and not a statistical confidence bound. Select ranks to maximize $\sum_l s_l\log(1+r_l)$, subject to $\sum_l(d_l^{in}+d_l^{out})r_l=P$ and $2\le r_l\le8$. The pilot implementation exchanges rank units only between equal-cost modules and preserves exact trainable parameter budgets. It does not prove global optimality.
+\section{Experimental Protocol}
+The pilot targets Qwen2.5-0.5B, AG News, four-bit NF4, query/value adapters, 32 calibration examples, 256 training examples, 64 optimizer steps and 128 held-out test examples. It compares uniform, random, mean-sensitivity and stability-adjusted rank allocations. Record accuracy, module ranks, memory, runtime and calibration overhead.
+\section{Analysis Plan}
+For confirmatory analysis, select hyperparameters using validation data, repeat independent calibration and training seeds, assess accuracy differences with uncertainty intervals, use additional datasets and models, and compare competitive adaptive-rank baselines. Document failed runs. Current scores depend on initialization, and the pilot does not directly measure quantization reconstruction error.
+\section{Results Status and Limitations}
+No executed GPU results are included. The protocol is exploratory rather than a validated original discovery. Free GPU availability is uncertain. Author affiliation, contribution statements, bibliography and licensing need verification before any public release.
+\section{Conclusion}
+The protocol specifies a falsifiable investigation of stability-aware adapter rank allocation; empirical conclusions remain pending.
+\begin{thebibliography}{5}
+\bibitem{lora} E. J. Hu et al., LoRA: Low-Rank Adaptation of Large Language Models, 2021. \url{https://arxiv.org/abs/2106.09685}
+\bibitem{qlora} T. Dettmers et al., QLoRA: Efficient Finetuning of Quantized LLMs, 2023. \url{https://arxiv.org/abs/2305.14314}
+\bibitem{adalora} Q. Zhang et al., Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning, 2023. \url{https://arxiv.org/abs/2303.10512}
+\bibitem{loftq} Y. Li et al., LoftQ: LoRA-Fine-Tuning-Aware Quantization for Large Language Models, 2023. \url{https://arxiv.org/abs/2310.08659}
+\bibitem{qalora} QA-LoRA: Quantization-Aware Low-Rank Adaptation of Large Language Models, 2023. \url{https://arxiv.org/abs/2309.14717}
+\end{thebibliography}\end{document}
