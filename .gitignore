@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pyc
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.log
+experiment_outputs.zip
+results/*.csv
+results/*.json
+.env
