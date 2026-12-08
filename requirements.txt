@@ -1,0 +1,5 @@
+# CPU validation dependencies
+pytest>=8,<10
+numpy>=1.26,<3
+pandas>=2.0,<3
+# GPU notebook pins its own versions in its first setup cell.
