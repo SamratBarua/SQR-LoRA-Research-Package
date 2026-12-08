@@ -31,4 +31,4 @@ Open `notebooks/SQR_LoRA_experiment.ipynb` in Google Colab, select a GPU runtime
 The current pilot uses cross-subset variability of adapter-gradient sensitivity as a heuristic stability penalty. It does **not** directly estimate weight reconstruction error or provide a statistical confidence bound. Novelty versus recent adaptive-rank and quantization-aware methods remains to be established through a systematic literature review.
 
 ## Authors
-Akash Barua; Samrat Barua (corresponding author; details to be confirmed by the authors).
+Akash Barua (first author); Samrat Barua (confirmed corresponding author, samratsamofficial@gmail.com). Author affiliations and final contributions should be reviewed before submission.
